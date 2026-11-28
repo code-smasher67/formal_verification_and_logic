@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS F214: Logic in Computer Science — Algorithm & Complexity Analysis</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <nav class="wrap nav" aria-label="Report navigation">
+    <span class="brand">CS F214 &middot; Logic Assignment 1</span>
+    <a href="index.html#overview">Overview</a>
+    <a href="index.html#results">Results</a>
+    <a href="analysis.html" aria-current="page">Analysis</a>
+    <a href="results.html">Benchmarks</a>
+    <a href="doxygen/html/index.html">API Docs</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<header style="padding:1.5rem 0 0.35rem">
+  <h1>Algorithm & Complexity Analysis</h1>
+  <p class="lede">Asymptotic time and space complexity bounds derived from the implementation, verified against measured benchmark executions.</p>
+</header>
+
+<h2>At a Glance</h2>
+<p class="soft">Notation: <em>n</em> = parse tree nodes, <em>T</em> = tokens, <em>h</em> = tree height, <em>w</em> = maximum level width, <em>k</em> = distinct atoms, <em>L</em> = input string length.</p>
+<div class="scroll">
+<table class="data">
+  <thead>
+    <tr><th>Task</th><th>Algorithm</th><th>Time</th><th>Auxiliary Memory</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Task 1</td><td>Tokenise</td><td>&Theta;(L)</td><td>&Theta;(T), 8 B per token</td></tr>
+    <tr><td>Task 1</td><td>Infix &rarr; Prefix</td><td>&Theta;(T)</td><td>&Theta;(T): output vector + operator stack</td></tr>
+    <tr><td>Task 2</td><td>Build Parse Tree</td><td>&Theta;(n)</td><td>&Theta;(n), 24 B/node (deque pool); sub-tree stack &le; n</td></tr>
+    <tr><td>Task 3</td><td>Traversals (Recursive)</td><td>&Theta;(n)</td><td>&Theta;(h) call stack frames</td></tr>
+    <tr><td>Task 3</td><td>Traversals (Iterative)</td><td>&Theta;(n)</td><td>&Theta;(h) explicit heap stack</td></tr>
+    <tr><td>Task 4</td><td>Height (Rec / DFS / BFS)</td><td>&Theta;(n)</td><td>&Theta;(h) / &Theta;(h) / &Theta;(w)</td></tr>
+    <tr><td>Task 5</td><td>Single Evaluation</td><td>&Theta;(n)</td><td>&Theta;(h) recursive; &Theta;(n) iterative (post-order array + scratch stack, reused across rows)</td></tr>
+    <tr><td>Task 5</td><td>Truth Table Enumeration</td><td>&Theta;(2<sup>k</sup> &middot; n)</td><td>&Theta;(n + k): rows streamed without materialization</td></tr>
+  </tbody>
+</table>
+</div>
+
+<section class="task" id="task1">
+  <div class="premise">
+    <h2>Task 1: Infix to Prefix Conversion</h2>
+    <p>Converts an infix formula over connectives <code>~ * + &gt;</code> into prefix (Polish) notation.</p>
+  </div>
+  <h3>Output</h3>
+  <p>Parenthesis-free token sequence: <code>(~(p * q) &gt; (r + ~p))</code> becomes <code>&gt; ~ * p q + r ~ p</code>. Strictly equals the pre-order traversal of the resulting parse tree.</p>
+  <h3>Method</h3>
+  <div class="box">
+    <ol>
+      <li>Tokenise in a single forward pass; atom identifiers interned into small integers via SymbolTable.</li>
+      <li>Scan tokens right-to-left, treating <code>)</code> as opening and <code>(</code> as closing.</li>
+      <li>Operands pass directly to output. Operators pop stacked operators of higher or equal precedence before pushing.</li>
+      <li>Close bracket pops until corresponding open bracket marker; remaining stack flushed and output reversed.</li>
+    </ol>
+  </div>
+  <h3>Complexity</h3>
+  <p>&Theta;(T) time and &Theta;(T) auxiliary space. Each token is pushed and popped at most once. Malformed inputs throw <code>ParseError</code> with diagnostic position offsets.</p>
+</section>
+
+<section class="task" id="task2">
+  <div class="premise">
+    <h2>Task 2: Rooted Binary Parse Tree</h2>
+    <p>Constructs a pointer-based binary parse tree from the prefix token sequence.</p>
+  </div>
+  <h3>Output</h3>
+  <p>Binary parse tree with atoms as leaves, <code>~</code> as unary node (operand on left child), and <code>*</code>, <code>+</code>, <code>&gt;</code> as binary nodes:</p>
+<pre><code>    &gt;
+ __/ \__
+~       +
+ \     / \
+  *   r   ~
+ / \       \
+p   q       p</code></pre>
+  <h3>Method</h3>
+  <p>Right-to-left scan of prefix tokens maintaining a stack of completed subtrees. Atoms push leaf nodes; <code>~</code> pops one subtree; binary operators pop two subtrees and push the combined parent node. Valid formulas leave exactly one root node on stack.</p>
+  <h3>Complexity</h3>
+  <p>&Theta;(n) time and &Theta;(n) memory. Nodes consume 24 bytes each (kind, atom ID, two pointers) allocated from a contiguous <code>std::deque</code> chunk pool, eliminating individual heap allocations and avoiding recursive destructor stack overflow.</p>
+</section>
+
+<section class="task" id="task3">
+  <div class="premise">
+    <h2>Task 3: Parse Tree Traversals</h2>
+    <p>In-order, pre-order, and post-order traversals implemented under dual recursive and iterative approaches.</p>
+  </div>
+  <h3>Output</h3>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Order</th><th>Example Output</th><th>Equivalent Representation</th></tr></thead>
+    <tbody>
+      <tr><td>In-order</td><td><code>(~(p * q) &gt; (r + ~p))</code></td><td>Original fully-parenthesized infix</td></tr>
+      <tr><td>Pre-order</td><td><code>&gt; ~ * p q + r ~ p</code></td><td>Task 1 prefix Polish notation</td></tr>
+      <tr><td>Post-order</td><td><code>p q * ~ r p ~ + &gt;</code></td><td>Postfix Reverse Polish notation</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Method</h3>
+  <div class="box">
+    <ul>
+      <li><strong>Recursive:</strong> Direct recursive visits reflecting standard tree definitions.</li>
+      <li><strong>Iterative In-order:</strong> Stack-based descent left, emit, push close bracket marker, and descend right.</li>
+      <li><strong>Iterative Pre-order:</strong> Stack pops current node, emits, pushes right child, then left child.</li>
+      <li><strong>Iterative Post-order:</strong> Explicit stack tracking previous visited node to ensure children complete before parent visit.</li>
+    </ul>
+  </div>
+  <h3>Complexity</h3>
+  <p>&Theta;(n) time. Recursive traversals require &Theta;(h) call stack memory; iterative routines require &Theta;(h) heap vector space. Iterative routines comfortably handle chain trees of height 200,000 without stack overflow.</p>
+</section>
+
+<section class="task" id="task4">
+  <div class="premise">
+    <h2>Task 4: Tree Height Calculation</h2>
+    <p>Calculates the longest path from root to leaf (single atom has height 1; edges = height &minus; 1).</p>
+  </div>
+  <h3>Output</h3>
+  <p>For the example formula, all three routines report height 4 (3 edges), with strict equality verified across all benchmark files.</p>
+  <h3>Method</h3>
+  <div class="box">
+    <ul>
+      <li><strong>Recursive:</strong> <code>h(null) = 0</code>, <code>h(v) = 1 + max(h(left), h(right))</code>.</li>
+      <li><strong>Iterative DFS:</strong> Explicit stack tracking <code>(node, current_depth)</code> pairs, recording the maximum depth reached.</li>
+      <li><strong>Iterative BFS:</strong> FIFO queue processed level-by-level, incrementing level counter until queue exhausts.</li>
+    </ul>
+  </div>
+  <h3>Complexity</h3>
+  <p>&Theta;(n) time across all three methods. Recursive and DFS memory scales with tree height &Theta;(h). BFS memory scales with maximum tree width &Theta;(w). For balanced trees, w &asymp; n/2; for chain trees, w = 2.</p>
+</section>
+
+<section class="task" id="task5">
+  <div class="premise">
+    <h2>Task 5: Bottom-Up Truth Table Evaluation</h2>
+    <p>Evaluates propositional truth values under variable assignments and generates exhaustive truth tables.</p>
+  </div>
+  <h3>Output</h3>
+  <p>Boolean evaluation per assignment. Exhaustive truth tables stream 2<sup>k</sup> rows alongside satisfiability classifications: <em>Tautology</em>, <em>Contradiction</em>, or <em>Contingent</em>.</p>
+  <h3>Method</h3>
+  <div class="box">
+    <ul>
+      <li><strong>Recursive:</strong> Recursively evaluates subtrees and combines with Boolean logic operations.</li>
+      <li><strong>Iterative:</strong> Pre-computes post-order node array once. Evaluates bottom-up using a reuse value buffer without tree recursion.</li>
+      <li><strong>Streaming Truth Table:</strong> Generates truth values row-by-row with bitwise assignment loading, printing/counting rows on the fly without storing all 2<sup>k</sup> rows in memory.</li>
+    </ul>
+  </div>
+  <h3>Complexity</h3>
+  <p>Single evaluation runs in &Theta;(n) time, using &Theta;(h) call-stack space recursively or &Theta;(n) auxiliary space iteratively for the precomputed post-order pointer array and scratch value stack (allocated once and reused across all 2<sup>k</sup> assignments with zero per-row heap allocation). Complete truth-table generation requires &Theta;(2<sup>k</sup> &middot; n) time and &Theta;(n + k) total memory because rows are streamed directly to the output stream or file (<code>--tt-file</code>) rather than stored in memory.</p>
+</section>
+
+<h2>Recursion vs Iteration Comparison</h2>
+<div class="scroll">
+<table class="data">
+  <thead><tr><th>Aspect</th><th>Recursive Implementation</th><th>Iterative Implementation</th></tr></thead>
+  <tbody>
+    <tr><td>Implementation</td><td>Concise; direct mathematical recurrence</td><td>Explicit stack/queue structures</td></tr>
+    <tr><td>Runtime Speed</td><td colspan="2">Equivalent &Theta;(n); execution differences within measurement noise</td></tr>
+    <tr><td>Memory Location</td><td>OS call stack (limited to 8 MB default on Linux)</td><td>Heap vector allocations (RAM-limited)</td></tr>
+    <tr><td>Maximum Safe Depth</td><td>&sim;100,000 levels before stack limit</td><td>Exceeds 200,000 levels tested without issue</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="measured">Measured on Largest Benchmark Input</h2>
+<div id="highlights"><p class="note">Loading benchmark measurements&hellip;</p></div>
+
+<h2>Assumptions & Limits</h2>
+<ul>
+  <li><strong>Input Grammars:</strong> Formulas must be well-formed propositional logic expressions. Unbracketed formulas resolve via standard precedence: <code>~</code> &gt; <code>*</code> &gt; <code>+</code> &gt; <code>&gt;</code>.</li>
+  <li><strong>Atom Identifiers:</strong> Alphanumeric identifiers starting with a letter (e.g., <code>p</code>, <code>x12</code>). DIMACS variable <em>v</em> maps to <code>x</code><em>v</em>.</li>
+  <li><strong>Resource Limits:</strong> Truth table generation defaults to a 20-atom ceiling (<code>--max-atoms</code>) to prevent exponential runaway; the complete table is streamed to stdout or written in full via <code>--tt-file</code>, while the interactive HTML preview caps display at 1,024 rows. Recursion defaults to a 10,000-level cap (<code>--max-depth</code>).</li>
+  <li><strong>Benchmark Dataset Provenance:</strong> The <code>data/</code> suite combines canonical SAT 2002 / DIMACS / SATLIB benchmarks (<code>dubois20.cnf</code>, <code>quinn.cnf</code>, <code>php_4_3.cnf</code>, <code>uf20-91.cnf</code>) with smaller validation instances (<code>tiny.cnf</code>, <code>uf10-43.cnf</code>, <code>uf14-60.cnf</code>, <code>uf18-77.cnf</code>) and scaled uniform random 3-SAT DIMACS instances (<code>uf200-850.cnf</code>, <code>uf2000-8500.cnf</code>, <code>uf20000-85000.cnf</code>) generated to stress-test linear scaling and recursion limits up to 85,000 clauses (637,429 tree nodes).</li>
+</ul>
+
+</main>
+
+<footer>
+  <div class="wrap">CS F214: Logic in Computer Science &middot; BITS Pilani &middot; Assignment 1 (Part A).</div>
+</footer>
+<script src="assets/results_data.js"></script>
+<script src="assets/results.js"></script>
+</body>
+</html>

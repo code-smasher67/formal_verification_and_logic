@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248.0 284.0" width="248.0" height="284.0" role="img" aria-label="Parse tree" font-family="STIX Two Text, Cambria Math, Times New Roman, serif" font-size="17">
+<line x1="124.0" y1="43.0" x2="70.0" y2="109.0" stroke="#8a94a8" stroke-width="1.6"/>
+<line x1="124.0" y1="43.0" x2="178.0" y2="109.0" stroke="#8a94a8" stroke-width="1.6"/>
+<line x1="178.0" y1="109.0" x2="151.0" y2="175.0" stroke="#8a94a8" stroke-width="1.6"/>
+<line x1="178.0" y1="109.0" x2="205.0" y2="175.0" stroke="#8a94a8" stroke-width="1.6"/>
+<line x1="205.0" y1="175.0" x2="205.0" y2="241.0" stroke="#8a94a8" stroke-width="1.6"/>
+<line x1="70.0" y1="109.0" x2="70.0" y2="175.0" stroke="#8a94a8" stroke-width="1.6"/>
+<line x1="70.0" y1="175.0" x2="43.0" y2="241.0" stroke="#8a94a8" stroke-width="1.6"/>
+<line x1="70.0" y1="175.0" x2="97.0" y2="241.0" stroke="#8a94a8" stroke-width="1.6"/>
+<rect x="107.0" y="28.0" width="34.0" height="30.0" rx="15.0" fill="#2457d6" stroke="none" stroke-width="1.4"/>
+<text x="124.0" y="49.0" text-anchor="middle" fill="#ffffff">→</text>
+<rect x="161.0" y="94.0" width="34.0" height="30.0" rx="15.0" fill="#2457d6" stroke="none" stroke-width="1.4"/>
+<text x="178.0" y="115.0" text-anchor="middle" fill="#ffffff">∨</text>
+<rect x="188.0" y="160.0" width="34.0" height="30.0" rx="15.0" fill="#b7791f" stroke="none" stroke-width="1.4"/>
+<text x="205.0" y="181.0" text-anchor="middle" fill="#ffffff">¬</text>
+<rect x="189.0" y="226.0" width="32.0" height="30.0" rx="15.0" fill="#eef1f7" stroke="#8a94a8" stroke-width="1.4"/>
+<text x="205.0" y="247.0" text-anchor="middle" fill="#1b2433" font-style="italic">p</text>
+<rect x="135.0" y="160.0" width="32.0" height="30.0" rx="15.0" fill="#eef1f7" stroke="#8a94a8" stroke-width="1.4"/>
+<text x="151.0" y="181.0" text-anchor="middle" fill="#1b2433" font-style="italic">r</text>
+<rect x="53.0" y="94.0" width="34.0" height="30.0" rx="15.0" fill="#b7791f" stroke="none" stroke-width="1.4"/>
+<text x="70.0" y="115.0" text-anchor="middle" fill="#ffffff">¬</text>
+<rect x="53.0" y="160.0" width="34.0" height="30.0" rx="15.0" fill="#2457d6" stroke="none" stroke-width="1.4"/>
+<text x="70.0" y="181.0" text-anchor="middle" fill="#ffffff">∧</text>
+<rect x="81.0" y="226.0" width="32.0" height="30.0" rx="15.0" fill="#eef1f7" stroke="#8a94a8" stroke-width="1.4"/>
+<text x="97.0" y="247.0" text-anchor="middle" fill="#1b2433" font-style="italic">q</text>
+<rect x="27.0" y="226.0" width="32.0" height="30.0" rx="15.0" fill="#eef1f7" stroke="#8a94a8" stroke-width="1.4"/>
+<text x="43.0" y="247.0" text-anchor="middle" fill="#1b2433" font-style="italic">p</text>
+</svg>

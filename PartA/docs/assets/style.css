@@ -1,0 +1,497 @@
+/* ==========================================================================
+   CS F214 — Logic in Computer Science, Assignment 1 (Part A)
+   Academic University Lab Report Stylesheet
+   Theme: Warm Parchment & Academic Navy
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Exact Colour Palette */
+  --paper: #F2EEE4;           /* Main page background: warm parchment */
+  --nav-bg: #EBE5D9;          /* Navigation background: slightly darker parchment */
+  --surface: #E9E3D8;         /* Table headers and content surfaces: soft sand */
+  --code-bg: #EBE5DA;         /* Code blocks: muted beige-gray */
+  --chart-bg: #F7F3EA;        /* Chart background: pale ivory */
+  --ink: #24262A;             /* Primary text: dark charcoal */
+  --muted: #5E625F;           /* Secondary text: muted gray */
+  --rule: #D0C8BB;            /* Borders: warm gray */
+  --rule-soft: #E1D9CC;       /* Subtle dividers: warm gray */
+  --accent: #244F78;          /* Main link & chart colour: academic navy */
+  --accent-dark: #173956;     /* Darker navy on hover */
+  --chart-maroon: #93445A;    /* Secondary chart colour: muted maroon */
+  --chart-sage: #557A72;      /* Third chart colour: muted sage */
+  --true: #276749;            /* True values: dark green */
+  --false: #737773;           /* False values: muted gray */
+
+  /* Legacy aliases for complete compatibility */
+  --bg-base: var(--paper);
+  --text-main: var(--ink);
+  --text-secondary: var(--muted);
+  --border-rule: var(--rule);
+
+  /* Typography */
+  --serif: Georgia, Cambria, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: Consolas, "SFMono-Regular", Menlo, monospace;
+
+  /* Layout measure */
+  --measure: 52rem;
+}
+
+/* ---------- Global Reset & Box Model ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--paper);
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.96rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+svg, img {
+  max-width: 100%;
+}
+
+/* Hyperlinks */
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  transition: color 0.12s ease;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+/* Centred Reading Measure */
+.wrap {
+  width: min(100% - 2rem, var(--measure));
+  margin-inline: auto;
+}
+
+/* ---------- 1. Top Navigation Bar ---------- */
+.top {
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  align-items: center;
+  padding: 0.65rem 0;
+  font-size: 0.9rem;
+}
+
+.nav .brand {
+  margin-right: auto;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: 0.98rem;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.15rem 0;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- 2. Typography & Headings ---------- */
+h1, h2, h3, h4 {
+  color: var(--ink);
+  line-height: 1.28;
+  font-weight: 600;
+}
+
+h1, h2 {
+  font-family: var(--serif);
+}
+
+h1 {
+  font-size: 1.85rem;
+  margin: 0 0 0.55rem;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 1.8rem 0 0.65rem;
+}
+
+h3 {
+  font-size: 1.02rem;
+  margin: 1.2rem 0 0.4rem;
+}
+
+p {
+  margin: 0.55rem 0;
+}
+
+.lede {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0.35rem 0 1rem;
+}
+
+.soft, .note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+ul, ol {
+  margin: 0.55rem 0;
+  padding-left: 1.35rem;
+}
+
+li {
+  margin: 0.28rem 0;
+}
+
+/* Monospace & Code */
+code, pre, kbd {
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
+code {
+  background-color: var(--code-bg);
+  padding: 0.08em 0.3em;
+  border-radius: 2px;
+  color: #24262A;
+  border: 1px solid var(--rule-soft);
+  overflow-wrap: anywhere;
+}
+
+pre {
+  background-color: var(--code-bg);
+  color: var(--ink);
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  line-height: 1.45;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  margin: 0.7rem 0;
+  max-width: 100%;
+}
+
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.86rem;
+  color: inherit;
+}
+
+/* ---------- 3. Academic Sections & Dividers ---------- */
+main.wrap {
+  padding-bottom: 2rem;
+}
+
+.section-header {
+  padding: 1.8rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.2rem;
+}
+
+.section-header h1 {
+  margin-bottom: 0.55rem;
+}
+
+.task-card, .task {
+  margin: 1.6rem 0;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.task-card:last-child, .task:last-child {
+  border-bottom: none;
+}
+
+.task-card h2, .task h2 {
+  margin-top: 0;
+}
+
+.premise {
+  margin-bottom: 0.55rem;
+}
+
+.box {
+  margin: 0.65rem 0;
+  padding: 0.3rem 0 0.3rem 1rem;
+  border-left: 2px solid var(--rule);
+}
+
+/* Task 1: Clean code grid */
+.code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.4rem;
+  margin: 0.65rem 0;
+  padding: 0.75rem 0.95rem;
+  background-color: var(--surface);
+  border: 1px solid var(--rule-soft);
+  border-radius: 2px;
+}
+
+.code-grid > div {
+  min-width: 0;
+}
+
+.code-grid .label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+/* ---------- 4. Tables (Tasks 3, 4, 5, 6, Analysis, Benchmarks) ---------- */
+.scroll {
+  overflow-x: auto;
+  margin: 0.7rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.data {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.89rem;
+  min-width: 28rem;
+  background: transparent;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.data caption {
+  text-align: left;
+  font-size: 0.86rem;
+  color: var(--muted);
+  padding: 0.2rem 0 0.45rem;
+}
+
+.data th {
+  text-align: left;
+  font-weight: 650;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.5rem 0.65rem;
+  vertical-align: bottom;
+  color: var(--ink);
+  font-size: 0.88rem;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.data td {
+  padding: 0.44rem 0.65rem;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+}
+
+.data tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data tr:hover td {
+  background-color: #ECE5D7;
+}
+
+.data .n {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.data th.n {
+  text-align: right;
+}
+
+.data td.file {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.data tr.group td {
+  border-top: 1px solid var(--rule);
+}
+
+/* Truth-Table specifics (Task 5) */
+table.tt-table {
+  max-width: 32rem;
+}
+
+table.tt-table th, table.tt-table td {
+  text-align: center;
+}
+
+/* Truth values: plain monospace characters */
+.t, .f {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  font-weight: 700;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  border: none;
+}
+
+.t, .ok {
+  color: var(--true);   /* dark green #276749 */
+}
+
+.f, .skip {
+  color: var(--false);  /* muted gray #737773 */
+}
+
+.ok, .bad {
+  font-weight: 650;
+}
+
+.bad {
+  color: var(--chart-maroon); /* muted maroon #93445A */
+}
+
+/* ---------- 5. Benchmark Charts & Summary ---------- */
+.metric-bar {
+  margin: 0.8rem 0 1.2rem;
+}
+
+table.summary-table {
+  margin: 0.6rem 0;
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  color: var(--muted);
+  background-color: var(--chart-bg); /* pale ivory #F7F3EA */
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.chart .grid {
+  stroke: var(--rule-soft);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.chart .axis {
+  stroke: var(--false);
+  stroke-width: 1.1;
+}
+
+.chart text {
+  fill: var(--muted);
+  font: 10px var(--mono);
+}
+
+.chart polyline {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.chart polyline.s1 { stroke: var(--accent); }        /* #244F78 */
+.chart polyline.s2 { stroke: var(--chart-maroon); }  /* #93445A */
+.chart polyline.s3 { stroke: var(--chart-sage); }    /* #557A72 */
+
+.chart circle {
+  stroke: none;
+}
+
+.chart circle.s1 { fill: var(--accent); }
+.chart circle.s2 { fill: var(--chart-maroon); }
+.chart circle.s3 { fill: var(--chart-sage); }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0.45rem 0 1.15rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+}
+
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.18rem;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+  background-color: currentColor;
+}
+
+.legend .s1 { color: var(--accent); }
+.legend .s2 { color: var(--chart-maroon); }
+.legend .s3 { color: var(--chart-sage); }
+.legend span { color: var(--ink); }
+
+/* ---------- 6. Footer ---------- */
+footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 2.8rem;
+  padding: 1.1rem 0 1.8rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* ---------- 7. Responsive & Print ---------- */
+@media (max-width: 640px) {
+  .nav {
+    gap: 0.4rem 0.9rem;
+  }
+  .nav .brand {
+    width: 100%;
+  }
+  .code-grid {
+    grid-template-columns: 1fr;
+  }
+  table.data {
+    min-width: 26rem;
+  }
+}
+
+@media print {
+  .top { position: static; }
+  body { background: #fff; font-size: 10pt; }
+  a { color: inherit; text-decoration: none; }
+}

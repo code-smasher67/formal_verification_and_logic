@@ -1,0 +1,27 @@
+# Doxygen configuration - run with:  doxygen Doxyfile      (output: docs/doxygen/html/index.html)
+PROJECT_NAME           = "CS F214 - Assignment 1 - Part A"
+PROJECT_BRIEF          = "Propositional-logic parse trees: infix to prefix, traversals, height, truth tables"
+OUTPUT_DIRECTORY       = docs/doxygen
+INPUT                  = src
+FILE_PATTERNS          = *.hpp *.cpp *.dox
+RECURSIVE              = NO
+FULL_PATH_NAMES        = NO
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_ANON_NSPACES   = YES
+MARKDOWN_SUPPORT       = YES
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+HTML_COLORSTYLE        = TOGGLE
+HTML_COLORSTYLE_HUE    = 222
+HTML_COLORSTYLE_SAT    = 70
+SOURCE_BROWSER         = YES
+HAVE_DOT               = NO
+DOT_IMAGE_FORMAT       = svg
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+COLLABORATION_GRAPH    = YES

@@ -1,0 +1,44 @@
+/**
+@mainpage Propositional-logic parse trees (CS F214, Assignment 1, Part A)
+
+A propositional formula such as `(~(p * q) > (r + ~p))` is converted to prefix notation, stored as a
+rooted binary parse tree, traversed, measured and evaluated. Connectives: `~` not, `*` and, `+` or, `>` implies.
+
+@section oop Object-Oriented Architecture
+The library is structured into four primary classes:
+- logic::LogicExpression: Represents the input formula, coordinates tokenization and prefix conversion, builds and owns the parse tree.
+- logic::ParseTree: Encapsulates the binary parse tree with pointer-stable node pool storage, traversals (recursive & iterative), and height algorithms.
+- logic::TruthTableEvaluator: Works on a parse tree by reference to evaluate truth values bottom-up (recursive & iterative) and stream truth tables.
+- logic::SymbolTable: Interns variable identifiers to small integer IDs for O(1) evaluation lookup and memory accounting.
+
+@section tasks Where is which task?
+| Task | Topic | Entry points |
+|------|-------|--------------|
+| 1 | infix -> prefix | logic::LogicExpression, logic::tokenize, logic::infixToPrefix |
+| 2 | prefix -> parse tree | logic::LogicExpression::tree, logic::buildParseTree, logic::ParseTree |
+| 3 | traversals (recursive + iterative) | logic::ParseTree::inorderRecursive, logic::ParseTree::inorderIterative, logic::ParseTree::preorderRecursive, logic::ParseTree::preorderIterative, logic::ParseTree::postorderRecursive, logic::ParseTree::postorderIterative |
+| 4 | height (recursive + iterative) | logic::ParseTree::heightRecursive, logic::ParseTree::heightIterativeBFS, logic::ParseTree::heightIterativeDFS |
+| 5 | evaluation + truth table | logic::TruthTableEvaluator::evaluateRecursive, logic::TruthTableEvaluator::evaluateIterative, logic::TruthTableEvaluator::generateTruthTable |
+| 6 | analysis | logic::benchmarkCnf, `docs/analysis.html`, `docs/results.html` |
+
+Supporting modules: logic::readDimacs and logic::cnfToInfix (SAT-competition `.cnf` files become formulas),
+logic::asciiTree / logic::svgTree (pictures) and logic::runSelfTest.
+
+@section build Build and run
+@code{.sh}
+make                         # builds ./logic_tool
+./logic_tool                 # interactive: type a formula
+./logic_tool -f "((p + q) * ~r)"
+./logic_tool -c data/tiny.cnf --shape chain
+make test                    # self-tests (12 122 checks)
+make bench                   # Task 6: measure everything, refresh docs/assets/results_data.js
+make docs                    # this documentation
+@endcode
+
+@section design Design decisions
+- **Atoms are interned**: a Token is 8 bytes, a Node 24 bytes, evaluation is an array lookup.
+- **Nodes live in a pool** (std::deque): no per-node `new`, pointer stability is guaranteed, and destroying a 10^6-deep tree is non-recursive.
+- **Every recursive algorithm has an iterative twin**, so trees of any height can be processed;
+  the tool runs the recursive versions only up to `--max-depth` and says so when it skips them.
+- **Truth tables are streamed**, never stored: O(2^k * n) time, O(n) memory.
+*/
